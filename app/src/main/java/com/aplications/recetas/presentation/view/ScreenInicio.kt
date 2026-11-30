@@ -1,6 +1,7 @@
 package com.aplications.recetas.presentation.view
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,9 +12,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -25,53 +28,43 @@ import com.aplications.recetas.presentation.view.componente.TarjetaReceta
 
 @Composable
 fun ScreenInicio(
-    onRecetaClick: () -> Unit = {},
+    recetas: List<Receta> = emptyList(),
+    loading: Boolean = false,
+    onRecetaClick: (Receta) -> Unit = {},
     onCrearClick: () -> Unit = {},
     onBuscarClick: () -> Unit = {},
-    onConfigClick: () -> Unit = {},      // ← nuevo
+    onConfigClick: () -> Unit = {},
     onLogoutClick: () -> Unit = {}
 ) {
-    val tiempo = stringResource(R.string.time_45)
-    val facil = stringResource(R.string.difficulty_easy)
-
-    val listaRecetas = listOf(
-        Receta(1, stringResource(R.string.recipe_arroz_pollo), tiempo, facil, R.drawable.arrozpollo),
-        Receta(2, stringResource(R.string.recipe_bandeja_paisa), tiempo, facil, R.drawable.paisa),
-        Receta(3, stringResource(R.string.recipe_pasta_alfredo), tiempo, facil, R.drawable.pasta_alfredo)
-    )
-
     Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
         Text("ColSoup", fontSize = 30.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Fila 1: acciones principales
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             Button(onClick = onBuscarClick) { Text(stringResource(R.string.search_ingredients)) }
             Button(onClick = onCrearClick) { Text(stringResource(R.string.create_title)) }
         }
-
-        // Fila 2: configuración y cerrar sesión
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             TextButton(onClick = onConfigClick) { Text(stringResource(R.string.settings_title)) }
             TextButton(onClick = onLogoutClick) { Text(stringResource(R.string.logout)) }
         }
-
         Spacer(modifier = Modifier.height(10.dp))
 
-        LazyColumn {
-            items(listaRecetas) { recetaActual ->
-                TarjetaReceta(
-                    titulo = recetaActual.titulo,
-                    info = "${recetaActual.tiempo} - ${recetaActual.dificultad}",
-                    imagenId = recetaActual.imagenRes,
-                    onClick = onRecetaClick
-                )
+        if (loading) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        } else {
+            LazyColumn {
+                items(recetas) { receta ->
+                    val info = listOf(receta.tiempo, receta.dificultad)
+                        .filter { it.isNotBlank() }.joinToString(" - ")
+                    TarjetaReceta(
+                        titulo = receta.titulo,
+                        info = info,
+                        onClick = { onRecetaClick(receta) }
+                    )
+                }
             }
         }
     }

@@ -10,9 +10,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -20,46 +22,31 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aplications.recetas.R
+import com.aplications.recetas.domain.model.Receta
 
 @Composable
-fun ScreenDetalleReceta(onBackClick: () -> Unit = {}) {
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-    ) {
-        Image(
-            painter = painterResource(id = R.drawable.arrozpollo),
-            contentDescription = stringResource(R.string.recipe_photo_desc),
-            modifier = Modifier.fillMaxWidth().height(250.dp),
-            contentScale = ContentScale.Crop
-        )
-
-        Column(modifier = Modifier.padding(20.dp)) {
-            Text(stringResource(R.string.recipe_arroz_pollo), fontSize = 28.sp, fontWeight = FontWeight.Bold)
-            Spacer(modifier = Modifier.height(16.dp))
+fun ScreenDetalleReceta(receta: Receta? = null, onBackClick: () -> Unit = {}) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
+        if (receta == null) {
+            CircularProgressIndicator()
+        } else {
+            Text(receta.titulo, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+            if (receta.autorNombre.isNotBlank())
+                Text(receta.autorNombre, color = Color.Gray)
+            Spacer(Modifier.height(16.dp))
 
             Text(stringResource(R.string.ingredients_title), fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Text(
-                text = stringResource(R.string.arroz_pollo_ingredients),
-                modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
-                fontSize = 16.sp
+                receta.ingredientes.joinToString("\n") { "• $it" },
+                modifier = Modifier.padding(top = 8.dp, bottom = 16.dp)
             )
 
             Text(stringResource(R.string.preparation_title), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Text(
-                text = stringResource(R.string.arroz_pollo_steps),
-                modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
-                fontSize = 16.sp
-            )
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            Button(
-                onClick = onBackClick,
-                modifier = Modifier.fillMaxWidth().height(50.dp)
-            ) {
-                Text(stringResource(R.string.back_home), fontSize = 18.sp)
-            }
-            Spacer(modifier = Modifier.height(20.dp))
+            Text(receta.preparacion, modifier = Modifier.padding(top = 8.dp))
+        }
+        Spacer(Modifier.height(20.dp))
+        Button(onClick = onBackClick, modifier = Modifier.fillMaxWidth().height(50.dp)) {
+            Text(stringResource(R.string.back_home))
         }
     }
 }

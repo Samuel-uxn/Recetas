@@ -31,6 +31,7 @@ fun Navigation() {
     val navController = rememberNavController()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val recetaVm: RecetaViewModel = viewModel()   // ← uno solo para todos
 
     val start = if (AuthRepositoryImpl().currentUser() != null) "inicio" else "login"
 
@@ -117,17 +118,19 @@ fun Navigation() {
         }
         composable("inicio") {
             val vm: AuthViewModel = viewModel()
+            val recetaVm: RecetaViewModel = viewModel()
+            val recetasState by recetaVm.state.collectAsState()
 
             ScreenInicio(
-                onRecetaClick = { navController.navigate("detalle") },
+                recetas = recetasState.recetas,
+                loading = recetasState.loading,
+                onRecetaClick = { navController.navigate("detalle/${it.id}") },
                 onCrearClick = { navController.navigate("crear") },
                 onBuscarClick = { navController.navigate("buscar") },
                 onConfigClick = { navController.navigate("configuracion") },
                 onLogoutClick = {
                     vm.logout()
-                    navController.navigate("login") {
-                        popUpTo("inicio") { inclusive = true }
-                    }
+                    navController.navigate("login") { popUpTo("inicio") { inclusive = true } }
                 }
             )
         }
@@ -137,6 +140,24 @@ fun Navigation() {
         }
         composable("configuracion") {
             ScreenConfiguracion(onBackClick = { navController.popBackStack() })
+
+        }
+
+        composable("detalle/{recetaId}") { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("recetaId") ?: ""
+            val recetaVm: RecetaViewModel = viewModel()
+            val state by recetaVm.state.collectAsState()
+            val receta = state.recetas.find { it.id == id }
+
+            ScreenDetalleReceta(receta = receta, onBackClick = { navController.popBackStack() })
+        }
+
+        composable("crear") {
+            val recetaVm: RecetaViewModel = viewModel()
+            ScreenCrearReceta(
+                onGuardar = { receta -> recetaVm.crear(receta) { navController.popBackStack() } },
+                onBackClick = { navController.popBackStack() }
+            )
         }
     }
 }

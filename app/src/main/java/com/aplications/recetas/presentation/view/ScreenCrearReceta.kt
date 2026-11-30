@@ -15,14 +15,21 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.aplications.recetas.R
+import com.aplications.recetas.domain.model.Receta
+import com.google.firebase.auth.FirebaseAuth
 
 @Preview(showSystemUi = true)
 @Composable
-fun ScreenCrearReceta(onBackClick: () -> Unit = {}) {
+fun ScreenCrearReceta(
+    onGuardar: (Receta) -> Unit = {},
+    onBackClick: () -> Unit = {}
+) {
     var nombre by remember { mutableStateOf("") }
     var ingredientes by remember { mutableStateOf("") }
     var preparacion by remember { mutableStateOf("") }
@@ -64,13 +71,23 @@ fun ScreenCrearReceta(onBackClick: () -> Unit = {}) {
             maxLines = 5
         )
         Spacer(modifier = Modifier.height(30.dp))
-
         Button(
-            onClick = { onBackClick() },
+            onClick = {
+                val user = FirebaseAuth.getInstance().currentUser
+                onGuardar(
+                    Receta(
+                        titulo = nombre.trim(),
+                        ingredientes = ingredientes.split(",", "\n").map { it.trim() }
+                            .filter { it.isNotEmpty() },
+                        preparacion = preparacion.trim(),
+                        autorId = user?.uid ?: "",
+                        autorNombre = user?.displayName ?: ""
+                    )
+                )
+            },
+            enabled = nombre.isNotBlank(),
             modifier = Modifier.fillMaxWidth().height(50.dp)
-        ) {
-            Text("Guardar", fontSize = 18.sp)
-        }
+        ) { Text(stringResource(R.string.save), fontSize = 18.sp) }
 
         Spacer(modifier = Modifier.height(10.dp))
 
