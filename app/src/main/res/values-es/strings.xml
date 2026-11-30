@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Recetas</string>
+
+    <!-- Common -->
+    <string name="back">Atrás</string>
+    <string name="save">Guardar</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="or_divider">o</string>
+    <string name="continue_google">Continuar con Google</string>
+    <string name="google_logo_desc">Logo de Google</string>
+    <string name="email">Correo electrónico</string>
+    <string name="password">Contraseña</string>
+
+    <!-- Login -->
+    <string name="login_subtitle">Inicia sesión en tu cuenta</string>
+    <string name="login_password_label">Ingresa tu contraseña</string>
+    <string name="forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="login_button">Iniciar sesión</string>
+    <string name="create_account">Crear nueva cuenta</string>
+
+    <!-- Register -->
+    <string name="register_subtitle">Crea tu cuenta</string>
+    <string name="full_name">Nombre completo</string>
+    <string name="repeat_password">Repetir contraseña</string>
+    <string name="register_button">Registrarse</string>
+    <string name="have_account">¿Ya tienes cuenta? Iniciar sesión</string>
+
+    <!-- Errors -->
+    <string name="error_fill_all">Completa todos los campos</string>
+    <string name="error_password_short">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_password_mismatch">Las contraseñas no coinciden</string>
+    <string name="error_email_exists">Ese correo ya está registrado</string>
+    <string name="error_weak_password">La contraseña es muy débil</string>
+    <string name="error_invalid_credentials">Correo o contraseña incorrectos</string>
+    <string name="error_user_not_found">No existe una cuenta con ese correo</string>
+    <string name="error_network">Sin conexión a internet</string>
+    <string name="error_generic">Ocurrió un error</string>
+    <string name="error_google">No se pudo iniciar con Google</string>
+
+    <!-- Create recipe -->
+    <string name="create_title">Mis Creaciones</string>
+    <string name="recipe_name_label">Digita el nombre de la receta</string>
+    <string name="recipe_ingredients_label">Escribe los ingredientes</string>
+    <string name="recipe_instructions_label">Digita las instrucciones de preparación</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Configuración</string>
+    <string name="settings_language">Idioma</string>
+
+    <!-- Home -->
+    <string name="search_ingredients">Buscar ingredientes</string>
+    <string name="time_45">45 minutos</string>
+    <string name="difficulty_easy">Fácil</string>
+    <string name="recipe_arroz_pollo">Arroz con Pollo</string>
+    <string name="recipe_bandeja_paisa">Bandeja Paisa</string>
+    <string name="recipe_pasta_alfredo">Pasta Alfredo</string>
+
+    <!-- Recipe detail -->
+    <string name="recipe_photo_desc">Foto de la receta</string>
+    <string name="ingredients_title">Ingredientes:</string>
+    <string name="preparation_title">Preparación:</string>
+    <string name="arroz_pollo_ingredients">• 500g Pollo desmenuzado\n• 2 tazas de Arroz\n• 1 taza de Arvejas, Zanahoria y Habichuela\n• Condimentos al gusto (color, sal, ajo)\n• 1 taza de caldo de pollo</string>
+    <string name="arroz_pollo_steps">1. En una olla, sofríe las verduras picadas con un poco de aceite y ajo.\n2. Agrega el arroz y revuelve por 2 minutos para sellarlo.\n3. Incorpora el pollo desmenuzado, el caldo de pollo y el color.\n4. Deja hervir a fuego alto hasta que el agua se evapore.\n5. Tapa la olla, baja el fuego al mínimo y deja cocinar por 20 minutos.</string>
+    <string name="back_home">Volver al inicio</string>
+
+    <!-- Select ingredients -->
+    <string name="select_your">SELECCIONA TUS</string>
+    <string name="ingredients_caps">INGREDIENTES</string>
+    <string name="welcome">Bienvenido</string>
+    <string name="search_ingredient_label">Busca tu ingrediente:</string>
+    <string name="ing_potato">Papa</string>
+    <string name="ing_rice">Arroz</string>
+    <string name="ing_pasta">Pasta</string>
+    <string name="ing_chicken">Pollo</string>
+    <string name="search_recipes">Buscar recetas</string>
+</resources>

@@ -75,7 +75,7 @@ fun ScreenCrearReceta(onBackClick: () -> Unit = {}) {
         Spacer(modifier = Modifier.height(10.dp))
 
         TextButton(
-            onClick = { onBackClick() }, // Botón de Atrás
+            onClick = { onBackClick() },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Atras", fontSize = 16.sp)

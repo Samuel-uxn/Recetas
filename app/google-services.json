@@ -12,7 +12,12 @@
           "package_name": "com.aplications.myapplication"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "298734372707-33sn9s50u97q71ebqemtm8fg0v2ue227.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDX0DJmIIC1fGQppIV1stzH2WLFA0cDduQ"
@@ -20,7 +25,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "298734372707-33sn9s50u97q71ebqemtm8fg0v2ue227.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
@@ -31,7 +41,20 @@
           "package_name": "com.aplications.recetas"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "298734372707-0e7ftt2cds8ah54ev3da2it7h4rtflom.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aplications.recetas",
+            "certificate_hash": "2bed0cb18d240cefa39acd564ec823dacbdc8a80"
+          }
+        },
+        {
+          "client_id": "298734372707-33sn9s50u97q71ebqemtm8fg0v2ue227.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDX0DJmIIC1fGQppIV1stzH2WLFA0cDduQ"
@@ -39,7 +62,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "298734372707-33sn9s50u97q71ebqemtm8fg0v2ue227.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

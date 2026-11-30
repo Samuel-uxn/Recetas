@@ -20,4 +20,8 @@ class AuthRepositoryImpl(private val datasource: AuthFirebaseDataSource = AuthFi
 
     override fun currentUser() = datasource.currentUser()?.let { User(it.uid, it.email, it.displayName) }
     override fun logout() = datasource.logout()
+
+
+    override suspend fun loginWithGoogle(idToken: String) =
+        runCatching { datasource.loginWithGoogle(idToken).toDomain() }
 }

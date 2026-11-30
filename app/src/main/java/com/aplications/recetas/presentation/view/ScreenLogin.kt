@@ -41,41 +41,41 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import com.aplications.recetas.R
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 
+@Preview(showSystemUi = true)
 @Composable
 fun ScreenLogin(
-    onLoginClick:(email: String, password: String)-> Unit ={_,_->},
-    onRegistroClick:()-> Unit={},
-    onGoogleClick:()-> Unit={},
+    onLoginClick: (email: String, password: String) -> Unit = { _, _ -> },
+    onRegistroClick: () -> Unit = {},
+    onGoogleClick: () -> Unit = {},
     loading: Boolean = false,
     error: String? = null
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var errorLocal by remember { mutableStateOf<String?>(null) }
+    var errorLocal by remember { mutableStateOf<Int?>(null) }   // ← ahora es Int?
 
-
-    Box(modifier = Modifier
-        .fillMaxSize()
-        .background(Color(0xFFD1E0D1))
-        .padding(34.dp)
-    ) {
-        Column(modifier = Modifier.fillMaxWidth().align(Alignment.Center),
+    Box(modifier = Modifier.fillMaxSize().background(Color(0xFFD1E0D1)).padding(34.dp)) {
+        Column(
+            modifier = Modifier.fillMaxWidth().align(Alignment.Center),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("ColSoup", fontSize = 30.sp, fontWeight = FontWeight.Bold )
-            Text("Inicia sesion en tu cuenta")
-
+            Text("ColSoup", fontSize = 30.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.login_subtitle))
             Spacer(modifier = Modifier.height(30.dp))
-            Column() {
+
+            Column {
                 OutlinedTextField(
                     value = email,
-                    onValueChange = {email = it},
-                    label = {Text("Correo electronico")},
+                    onValueChange = { email = it },
+                    label = { Text(stringResource(R.string.email)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -83,13 +83,15 @@ fun ScreenLogin(
                 Spacer(modifier = Modifier.height(10.dp))
                 OutlinedTextField(
                     value = password,
-                    onValueChange = {password = it},
-                    label = {Text("Ingresa tu contraseña")},
+                    onValueChange = { password = it },
+                    label = { Text(stringResource(R.string.login_password_label)) },
                     visualTransformation = PasswordVisualTransformation(),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
-                (errorLocal?: error)?.let {
+
+                val mensajeError = errorLocal?.let { stringResource(it) } ?: error
+                mensajeError?.let {
                     Text(
                         it,
                         color = Color.Red,
@@ -97,66 +99,56 @@ fun ScreenLogin(
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     )
                 }
+
                 Text(
-                    "¿Olvidaste tu contraseña?", textAlign = TextAlign.Center,
+                    stringResource(R.string.forgot_password),
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                 )
                 Spacer(modifier = Modifier.height(20.dp))
+
                 Button(
                     onClick = {
-                        errorLocal = if(email.isBlank()|| password.isBlank())
-                            "Completa todos los campos" else null
-                        if (errorLocal == null)
-                            onLoginClick(email.trim(),password)
+                        errorLocal = if (email.isBlank() || password.isBlank())
+                            R.string.error_fill_all else null
+                        if (errorLocal == null) onLoginClick(email.trim(), password)
                     },
                     enabled = !loading,
-                    modifier = Modifier.fillMaxWidth().height(55.dp))
-                {
-                    if(loading){
-                        CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
-                    }else{
-                        Text("Iniciar sesion", textAlign = TextAlign.Center)
-                    }
+                    modifier = Modifier.fillMaxWidth().height(55.dp)
+                ) {
+                    if (loading) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                    else Text(stringResource(R.string.login_button), textAlign = TextAlign.Center)
                 }
                 Spacer(modifier = Modifier.height(15.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    HorizontalDivider(
-                        modifier = Modifier.weight(1f)
-                    )
 
-                    Text(
-                        text = "o",
-                        modifier = Modifier.padding(horizontal = 15.dp)
-                    )
-
-                    HorizontalDivider(
-                        modifier = Modifier.weight(1f)
-                    )
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    HorizontalDivider(Modifier.weight(1f))
+                    Text(stringResource(R.string.or_divider), Modifier.padding(horizontal = 15.dp))
+                    HorizontalDivider(Modifier.weight(1f))
                 }
                 Spacer(modifier = Modifier.height(10.dp))
 
-                OutlinedButton(onClick = onGoogleClick,
+                OutlinedButton(
+                    onClick = onGoogleClick,
                     enabled = !loading,
-                    modifier = Modifier.fillMaxWidth().height(55.dp)) {
-                    Image(painter = painterResource(id = R.drawable.google),
-                        contentDescription = "Logo de Google",
-                        modifier = Modifier.size(24.dp))
-
+                    modifier = Modifier.fillMaxWidth().height(55.dp)
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.google),
+                        contentDescription = stringResource(R.string.google_logo_desc),
+                        modifier = Modifier.size(24.dp)
+                    )
                     Spacer(modifier = Modifier.width(12.dp))
-
-                    Text("Continuar con Google")
+                    Text(stringResource(R.string.continue_google))
                 }
             }
+        }
 
-       }
-        Button(onClick =  onRegistroClick, modifier = Modifier
-            .fillMaxWidth()
-            .height(55.dp)
-            .align(Alignment.BottomCenter)) {
-            Text("Crear nueva cuenta",)
+        Button(
+            onClick = onRegistroClick,
+            modifier = Modifier.fillMaxWidth().height(55.dp).align(Alignment.BottomCenter)
+        ) {
+            Text(stringResource(R.string.create_account))
         }
     }
 }

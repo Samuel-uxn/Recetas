@@ -1,3 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <string name="app_name">Recetas</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="logout">Log out</string>
+    <string name="or_divider">or</string>
+    <string name="continue_google">Continue with Google</string>
+    <string name="google_logo_desc">Google logo</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+
+    <!-- Login -->
+    <string name="login_subtitle">Log in to your account</string>
+    <string name="login_password_label">Enter your password</string>
+    <string name="forgot_password">Forgot your password?</string>
+    <string name="login_button">Log in</string>
+    <string name="create_account">Create new account</string>
+
+    <!-- Register -->
+    <string name="register_subtitle">Create your account</string>
+    <string name="full_name">Full name</string>
+    <string name="repeat_password">Repeat password</string>
+    <string name="register_button">Sign up</string>
+    <string name="have_account">Already have an account? Log in</string>
+
+    <!-- Errors -->
+    <string name="error_fill_all">Please fill in all fields</string>
+    <string name="error_password_short">Password must be at least 6 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_email_exists">This email is already registered</string>
+    <string name="error_weak_password">The password is too weak</string>
+    <string name="error_invalid_credentials">Incorrect email or password</string>
+    <string name="error_user_not_found">No account exists with that email</string>
+    <string name="error_network">No internet connection</string>
+    <string name="error_generic">An error occurred</string>
+    <string name="error_google">Could not sign in with Google</string>
+
+    <!-- Create recipe -->
+    <string name="create_title">My Creations</string>
+    <string name="recipe_name_label">Enter the recipe name</string>
+    <string name="recipe_ingredients_label">Write the ingredients</string>
+    <string name="recipe_instructions_label">Enter the preparation instructions</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+
+    <!-- Home -->
+    <string name="search_ingredients">Search ingredients</string>
+    <string name="time_45">45 minutes</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="recipe_arroz_pollo">Chicken and Rice</string>
+    <string name="recipe_bandeja_paisa">Bandeja Paisa</string>
+    <string name="recipe_pasta_alfredo">Fettuccine Alfredo</string>
+
+    <!-- Recipe detail -->
+    <string name="recipe_photo_desc">Recipe photo</string>
+    <string name="ingredients_title">Ingredients:</string>
+    <string name="preparation_title">Preparation:</string>
+
+    <string name="arroz_pollo_ingredients">• 500g shredded chicken\n• 2 cups of rice\n• 1 cup of peas, carrot and green beans\n• Seasoning to taste (color, salt, garlic)\n• 1 cup of chicken broth</string>
+
+    <string name="arroz_pollo_steps">1. In a pot, sauté the chopped vegetables with a little oil and garlic.\n2. Add the rice and stir for 2 minutes to seal it.\n3. Add the shredded chicken, the chicken broth and the color.\n4. Bring to a boil over high heat until the water evaporates.\n5. Cover the pot, lower the heat to minimum and cook for 20 minutes.</string>
+
+    <string name="back_home">Back to home</string>
+
+    <!-- Select ingredients -->
+    <string name="select_your">SELECT YOUR</string>
+    <string name="ingredients_caps">INGREDIENTS</string>
+    <string name="welcome">Welcome</string>
+    <string name="search_ingredient_label">Search for your ingredient:</string>
+    <string name="ing_potato">Potato</string>
+    <string name="ing_rice">Rice</string>
+    <string name="ing_pasta">Pasta</string>
+    <string name="ing_chicken">Chicken</string>
+    <string name="search_recipes">Search recipes</string>
+
 </resources>

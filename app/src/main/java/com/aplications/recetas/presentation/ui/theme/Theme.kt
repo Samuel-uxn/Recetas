@@ -35,11 +35,10 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun RecetasTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    darkTheme: Boolean = false,          // ← antes: isSystemInDarkTheme()
+    dynamicColor: Boolean = false,       // ← antes: true
     content: @Composable () -> Unit
-) {
+)  {
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current

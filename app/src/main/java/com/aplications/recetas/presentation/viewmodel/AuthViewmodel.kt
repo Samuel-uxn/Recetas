@@ -1,7 +1,9 @@
 package com.aplications.recetas.presentation.viewmodel
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.aplications.recetas.R
 import com.aplications.recetas.data.repository.AuthRepositoryImpl
 import com.aplications.recetas.domain.model.User
 import com.aplications.recetas.domain.repository.AuthRepository
@@ -16,10 +18,10 @@ import kotlinx.coroutines.launch
 
 data class AuthState(
     val loading: Boolean = false,
-    val error: String? = null,
+    @StringRes val errorRes: Int? = null,
+    val errorMsg: String? = null,      // por si Firebase devuelve algo inesperado
     val success: Boolean = false
 )
-
 class AuthViewModel(
     private val repository: AuthRepository = AuthRepositoryImpl()
 ) : ViewModel() {
@@ -33,21 +35,34 @@ class AuthViewModel(
     fun login(email: String, pass: String) =
         launchAuth { repository.login(email, pass) }
 
+    private fun errorState(e: Throwable): AuthState = when (e) {
+        is FirebaseAuthUserCollisionException -> AuthState(errorRes = R.string.error_email_exists)
+        is FirebaseAuthWeakPasswordException -> AuthState(errorRes = R.string.error_weak_password)
+        is FirebaseAuthInvalidCredentialsException -> AuthState(errorRes = R.string.error_invalid_credentials)
+        is FirebaseAuthInvalidUserException -> AuthState(errorRes = R.string.error_user_not_found)
+        is FirebaseNetworkException -> AuthState(errorRes = R.string.error_network)
+        else -> AuthState(errorRes = R.string.error_generic)
+    }
+
     private fun launchAuth(call: suspend () -> Result<User>) {
         viewModelScope.launch {
             _state.value = AuthState(loading = true)
             call()
                 .onSuccess { _state.value = AuthState(success = true) }
-                .onFailure { _state.value = AuthState(error = traducir(it)) }
+                .onFailure { _state.value = errorState(it) }
         }
     }
-    private fun
-traducir(e: Throwable) = when (e) {
-        is FirebaseAuthUserCollisionException -> "Ese correo ya está registrado"
-        is FirebaseAuthWeakPasswordException -> "La contraseña es muy débil"
-        is FirebaseAuthInvalidCredentialsException -> "Correo o contraseña incorrectos"
-        is FirebaseAuthInvalidUserException -> "No existe una cuenta con ese correo"
-        is FirebaseNetworkException -> "Sin conexión a internet"
-        else -> e.message ?: "Ocurrió un error"
+
+
+    fun loginWithGoogle(idToken: String) =
+        launchAuth { repository.loginWithGoogle(idToken) }
+
+    fun setError(@StringRes res: Int) {
+        _state.value = AuthState(errorRes = res)
+    }
+
+    fun logout() {
+        repository.logout()
+        _state.value = AuthState()   // limpia el estado (success vuelve a false)
     }
 }

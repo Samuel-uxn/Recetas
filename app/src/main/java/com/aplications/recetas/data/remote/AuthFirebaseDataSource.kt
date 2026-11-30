@@ -2,6 +2,7 @@ package com.aplications.recetas.data.remote
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.UserProfileChangeRequest
 import kotlinx.coroutines.tasks.await
 
@@ -20,4 +21,7 @@ class AuthFirebaseDataSource(private val auth: FirebaseAuth = FirebaseAuth.getIn
 
     fun currentUser(): FirebaseUser? = auth.currentUser
     fun logout() = auth.signOut()
+
+    suspend fun loginWithGoogle(idToken: String): FirebaseUser? =
+        auth.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null)).await().user
 }

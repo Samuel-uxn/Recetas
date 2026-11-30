@@ -7,4 +7,7 @@ interface AuthRepository{
     suspend fun login(email: String, password: String): Result<User>
     fun currentUser():User?
     fun logout()
+
+    suspend fun loginWithGoogle(idToken: String): Result<User>
+
 }
