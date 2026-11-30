@@ -74,4 +74,7 @@
     <string name="ing_pasta">Pasta</string>
     <string name="ing_chicken">Pollo</string>
     <string name="search_recipes">Buscar recetas</string>
+
+    <string name="no_recipes">Aún no hay recetas. ¡Crea la primera!</string>
+    <string name="share_recipe">Compartir con todos</string>
 </resources>

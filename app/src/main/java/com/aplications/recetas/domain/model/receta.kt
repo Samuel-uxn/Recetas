@@ -10,5 +10,6 @@ data class Receta(
     val autorId: String = "",
     val autorNombre: String = "",
     val publica: Boolean = true,
-    val likes: Int = 0
+    val likedBy: List<String> = emptyList(),
+    val imagenBase64: String = "",
 )

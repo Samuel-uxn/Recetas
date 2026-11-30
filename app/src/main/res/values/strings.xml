@@ -79,4 +79,8 @@
     <string name="ing_chicken">Chicken</string>
     <string name="search_recipes">Search recipes</string>
 
+    <string name="no_recipes">No recipes yet. Create the first one!</string>
+    <string name="share_recipe">Share with everyone</string>
+
+
 </resources>

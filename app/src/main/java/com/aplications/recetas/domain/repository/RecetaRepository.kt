@@ -1,0 +1,12 @@
+package com.aplications.recetas.domain.repository
+
+import com.aplications.recetas.domain.model.Receta
+
+interface RecetaRepository {
+
+    suspend fun obtenerRecetas(): Result<List<Receta>>
+
+    suspend fun crearReceta(receta: Receta): Result<Unit>
+
+    suspend fun toggleLike(recetaId: String, uid: String, darLike: Boolean): Result<Unit>
+}

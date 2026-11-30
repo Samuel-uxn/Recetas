@@ -17,22 +17,31 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.aplications.recetas.presentation.util.base64ABitmap
 
 @Composable
 fun TarjetaReceta(
     titulo: String,
     info: String,
     imagenId: Int? = null,
+    imagenBase64: String = "",
     onClick: () -> Unit
 ) {
+    // Se decodifica una sola vez mientras el texto no cambie
+    val bitmap = remember(imagenBase64) {
+        if (imagenBase64.isNotEmpty()) base64ABitmap(imagenBase64) else null
+    }
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -41,15 +50,20 @@ fun TarjetaReceta(
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column {
-            if (imagenId != null) {
-                Image(
+            when {
+                bitmap != null -> Image(
+                    bitmap = bitmap.asImageBitmap(),
+                    contentDescription = titulo,
+                    modifier = Modifier.fillMaxWidth().height(180.dp),
+                    contentScale = ContentScale.Crop
+                )
+                imagenId != null -> Image(
                     painter = painterResource(id = imagenId),
                     contentDescription = titulo,
                     modifier = Modifier.fillMaxWidth().height(180.dp),
                     contentScale = ContentScale.Crop
                 )
-            } else {
-                Box(
+                else -> Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(120.dp)

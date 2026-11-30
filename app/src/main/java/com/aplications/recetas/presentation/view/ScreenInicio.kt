@@ -18,6 +18,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -30,6 +31,7 @@ import com.aplications.recetas.presentation.view.componente.TarjetaReceta
 fun ScreenInicio(
     recetas: List<Receta> = emptyList(),
     loading: Boolean = false,
+    error: String? = null,                 // ← nuevo
     onRecetaClick: (Receta) -> Unit = {},
     onCrearClick: () -> Unit = {},
     onBuscarClick: () -> Unit = {},
@@ -49,7 +51,7 @@ fun ScreenInicio(
             TextButton(onClick = onLogoutClick) { Text(stringResource(R.string.logout)) }
         }
         Spacer(modifier = Modifier.height(10.dp))
-
+        error?.let { Text(it, color = Color.Red) }
         if (loading) {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
@@ -62,6 +64,7 @@ fun ScreenInicio(
                     TarjetaReceta(
                         titulo = receta.titulo,
                         info = info,
+                        imagenBase64 = receta.imagenBase64,
                         onClick = { onRecetaClick(receta) }
                     )
                 }
