@@ -113,4 +113,6 @@
     <string name="translating">Traduciendo…</string>
     <string name="show_original">Ver original</string>
     <string name="translate_error">No se pudo traducir. Revisa tu conexión.</string>
+    <string name="greeting">Hola</string>
+    <string name="greeting_name">Hola, %1$s</string>
 </resources>

@@ -170,9 +170,11 @@ fun Navigation() {
 
             composable("inicio") {
                 val state by recetaVm.state.collectAsState()
+                val nombre = AuthRepositoryImpl().currentUser()?.name ?: ""
                 LaunchedEffect(Unit) { recetaVm.cargar() }
 
                 ScreenInicio(
+                    nombre = nombre,
                     recetas = state.recetas,
                     loading = state.loading,
                     error = state.error,

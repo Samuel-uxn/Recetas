@@ -30,6 +30,7 @@ import com.aplications.recetas.presentation.view.componente.TarjetaReceta
 
 @Composable
 fun ScreenInicio(
+    nombre: String = "",
     recetas: List<Receta> = emptyList(),
     loading: Boolean = false,
     error: String? = null,
@@ -37,6 +38,15 @@ fun ScreenInicio(
 ) {
     Column(modifier = Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
         Text("ColSoup", fontSize = 30.sp, fontWeight = FontWeight.Bold)
+        val primerNombre = nombre.trim().substringBefore(" ")
+        Text(
+            text = if (primerNombre.isNotBlank())
+                stringResource(R.string.greeting_name, primerNombre)
+            else
+                stringResource(R.string.greeting),
+            fontSize = 18.sp,
+            color = Color.Gray
+        )
         Spacer(modifier = Modifier.height(10.dp))
         error?.let { Text(it, color = Color.Red) }
 
