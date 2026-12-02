@@ -77,4 +77,40 @@
 
     <string name="no_recipes">Aún no hay recetas. ¡Crea la primera!</string>
     <string name="share_recipe">Compartir con todos</string>
+
+    <string name="results_title">Recetas para ti</string>
+    <string name="no_matches">Aún no hay recetas que coincidan con tus ingredientes.</string>
+    <string name="match_info">%1$d%% de coincidencia - tienes %2$d de %3$d</string>
+
+    <string name="notif_channel_name">Recordatorios de cocina</string>
+    <string name="notif_title">¿Qué cocinamos hoy?</string>
+    <string name="notif_text_generic">Mira qué recetas coinciden con tus ingredientes.</string>
+    <string name="notif_text_recipe">¿Qué tal %1$s hoy?</string>
+    <string name="settings_notifications">Recordatorio diario</string>
+    <string name="notif_test">Enviar notificación de prueba</string>
+
+    <string name="tips_title">Consejos de seguridad</string>
+    <string name="tip_oven">Horno: usa guantes de cocina, abre la puerta alejando la cara y deja salir el vapor primero.</string>
+    <string name="tip_blender">Licuadora: deja enfriar los líquidos calientes antes de licuar, no la llenes más de la mitad y desenchúfala para limpiarla.</string>
+    <string name="tip_fry">Fritura: seca bien los alimentos para que el aceite no salte, no dejes el aceite caliente sin vigilar y nunca apagues el fuego de aceite con agua.</string>
+    <string name="tip_knife">Cuchillos: mantenlos afilados, corta sobre una tabla estable y dobla las yemas de los dedos lejos de la hoja.</string>
+    <string name="tip_pressure">Olla a presión: no la abras hasta que haya salido toda la presión y mantén limpia la válvula.</string>
+    <string name="tip_microwave">Microondas: usa recipientes aptos y abre las tapas alejando la cara.</string>
+    <string name="tip_boil">Hervir: gira los mangos de las ollas hacia adentro y levanta las tapas alejándolas de ti para evitar quemaduras de vapor.</string>
+    <string name="tip_raw">Carne, pollo, pescado o huevo crudos: lávate las manos y los utensilios después de tocarlos y cocínalos bien.</string>
+
+    <string name="nav_home">Inicio</string>
+    <string name="nav_search">Buscar</string>
+    <string name="nav_mine">Mis recetas</string>
+    <string name="no_my_recipes">Aún no has creado recetas.</string>
+    <string name="private_label">Privada</string>
+    <string name="delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete_title">¿Eliminar receta?</string>
+    <string name="delete_text">Esta acción no se puede deshacer.</string>
+
+    <string name="translate">Traducir</string>
+    <string name="translating">Traduciendo…</string>
+    <string name="show_original">Ver original</string>
+    <string name="translate_error">No se pudo traducir. Revisa tu conexión.</string>
 </resources>

@@ -82,5 +82,40 @@
     <string name="no_recipes">No recipes yet. Create the first one!</string>
     <string name="share_recipe">Share with everyone</string>
 
+    <string name="results_title">Recipes for you</string>
+    <string name="no_matches">No recipes match your ingredients yet.</string>
+    <string name="match_info">%1$d%% match - you have %2$d of %3$d</string>
+
+    <string name="notif_channel_name">Cooking reminders</string>
+    <string name="notif_title">What are we cooking today?</string>
+    <string name="notif_text_generic">Check which recipes match your ingredients.</string>
+    <string name="notif_text_recipe">How about %1$s today?</string>
+    <string name="settings_notifications">Daily reminder</string>
+    <string name="notif_test">Send test notification</string>
+
+    <string name="tips_title">Safety tips</string>
+    <string name="tip_oven">Oven: use oven mitts, open the door away from your face and let the steam out first.</string>
+    <string name="tip_blender">Blender: let hot liquids cool before blending, never fill it past half, and unplug it before cleaning.</string>
+    <string name="tip_fry">Frying: dry the food first so the oil does not splash, never leave hot oil unattended and never use water on an oil fire.</string>
+    <string name="tip_knife">Knives: keep them sharp, cut on a stable board and curl your fingertips away from the blade.</string>
+    <string name="tip_pressure">Pressure cooker: do not open it until the pressure is fully released and keep the valve clean.</string>
+    <string name="tip_microwave">Microwave: use microwave-safe containers and open lids away from your face.</string>
+    <string name="tip_boil">Boiling: turn pot handles inward and lift lids away from you to avoid steam burns.</string>
+    <string name="tip_raw">Raw meat, chicken, fish or eggs: wash your hands and utensils after touching them and cook them thoroughly.</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_mine">My recipes</string>
+    <string name="no_my_recipes">You have not created any recipes yet.</string>
+    <string name="private_label">Private</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_title">Delete recipe?</string>
+    <string name="delete_text">This cannot be undone.</string>
+
+    <string name="translate">Translate</string>
+    <string name="translating">Translating…</string>
+    <string name="show_original">Show original</string>
+    <string name="translate_error">Could not translate. Check your connection.</string>
 
 </resources>

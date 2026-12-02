@@ -12,58 +12,73 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aplications.recetas.R
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import com.aplications.recetas.domain.usecase.RecetaCoincidencia
+import com.aplications.recetas.domain.usecase.recomendarRecetas
 
 @Preview(showSystemUi = true)
 @Composable
 fun ScreenSeleccionarIngredientes(
-    onBuscarClick: () -> Unit = {},
+    onBuscarClick: (List<String>) -> Unit = {},
     onBackClick: () -> Unit = {}
 ) {
-    var busqueda by remember { mutableStateOf("") }
+    val sugeridos = listOf(
+        stringResource(R.string.ing_potato), stringResource(R.string.ing_rice),
+        stringResource(R.string.ing_pasta), stringResource(R.string.ing_chicken)
+    )
+    val todos = remember { mutableStateListOf<String>().apply { addAll(sugeridos) } }
+    val seleccionados = remember { mutableStateListOf<String>() }
+    var nuevo by remember { mutableStateOf("") }
 
-    Column(
-        modifier = Modifier.fillMaxSize().padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    fun agregar() {
+        val t = nuevo.trim()
+        if (t.isNotEmpty() && t !in todos) todos.add(t)
+        if (t.isNotEmpty() && t !in seleccionados) seleccionados.add(t)
+        nuevo = ""
+    }
+
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
         Text(stringResource(R.string.select_your), fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Text(stringResource(R.string.ingredients_caps), fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        Text(stringResource(R.string.welcome), fontSize = 16.sp, modifier = Modifier.padding(vertical = 10.dp))
+        Spacer(Modifier.height(16.dp))
 
-        OutlinedTextField(
-            value = busqueda,
-            onValueChange = { busqueda = it },
-            label = { Text(stringResource(R.string.search_ingredient_label)) },
-            modifier = Modifier.fillMaxWidth()
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = nuevo,
+                onValueChange = { nuevo = it },
+                label = { Text(stringResource(R.string.search_ingredient_label)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { agregar() }),
+                modifier = Modifier.weight(1f)
+            )
+            Spacer(Modifier.width(8.dp))
+            Button(onClick = { agregar() }) { Text("+") }
+        }
+        Spacer(Modifier.height(16.dp))
 
-        Spacer(modifier = Modifier.height(30.dp))
-
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            Button(onClick = { }, modifier = Modifier.size(120.dp, 60.dp)) {
-                Text(stringResource(R.string.ing_potato))
-            }
-            Button(onClick = { }, modifier = Modifier.size(120.dp, 60.dp)) {
-                Text(stringResource(R.string.ing_rice))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            todos.forEach { ing ->
+                val activo = ing in seleccionados
+                FilterChip(
+                    selected = activo,
+                    onClick = { if (activo) seleccionados.remove(ing) else seleccionados.add(ing) },
+                    label = { Text(ing) }
+                )
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(Modifier.weight(1f))
 
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            Button(onClick = { }, modifier = Modifier.size(120.dp, 60.dp)) {
-                Text(stringResource(R.string.ing_pasta))
-            }
-            Button(onClick = { }, modifier = Modifier.size(120.dp, 60.dp)) {
-                Text(stringResource(R.string.ing_chicken))
-            }
-        }
+        Button(
+            onClick = { onBuscarClick(seleccionados.toList()) },
+            enabled = seleccionados.isNotEmpty(),
+            modifier = Modifier.fillMaxWidth().height(50.dp)
+        ) { Text(stringResource(R.string.search_recipes), fontSize = 18.sp) }
 
-        Spacer(modifier = Modifier.weight(1f))
-
-        Button(onClick = onBuscarClick, modifier = Modifier.fillMaxWidth().height(50.dp)) {
-            Text(stringResource(R.string.search_recipes), fontSize = 18.sp)
-        }
-        Spacer(modifier = Modifier.height(10.dp))
         TextButton(onClick = onBackClick, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.back))
         }

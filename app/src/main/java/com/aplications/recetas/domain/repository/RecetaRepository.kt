@@ -9,4 +9,7 @@ interface RecetaRepository {
     suspend fun crearReceta(receta: Receta): Result<Unit>
 
     suspend fun toggleLike(recetaId: String, uid: String, darLike: Boolean): Result<Unit>
+
+    suspend fun obtenerMisRecetas(uid: String): Result<List<Receta>>
+    suspend fun eliminarReceta(id: String): Result<Unit>
 }

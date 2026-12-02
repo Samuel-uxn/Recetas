@@ -31,4 +31,16 @@ class RecetaRepositoryImpl(
             coleccion.document(recetaId).update("likedBy", cambio).await()
             Unit
         }
+    override suspend fun obtenerMisRecetas(uid: String): Result<List<Receta>> =
+        runCatching {
+            coleccion.whereEqualTo("autorId", uid).get().await().documents.mapNotNull { d ->
+                d.toObject(Receta::class.java)?.copy(id = d.id)
+            }
+        }
+
+    override suspend fun eliminarReceta(id: String): Result<Unit> =
+        runCatching {
+            coleccion.document(id).delete().await()
+            Unit
+        }
 }

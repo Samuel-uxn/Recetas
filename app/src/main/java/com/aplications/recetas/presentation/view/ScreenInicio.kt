@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
@@ -31,32 +32,22 @@ import com.aplications.recetas.presentation.view.componente.TarjetaReceta
 fun ScreenInicio(
     recetas: List<Receta> = emptyList(),
     loading: Boolean = false,
-    error: String? = null,                 // ← nuevo
-    onRecetaClick: (Receta) -> Unit = {},
-    onCrearClick: () -> Unit = {},
-    onBuscarClick: () -> Unit = {},
-    onConfigClick: () -> Unit = {},
-    onLogoutClick: () -> Unit = {}
+    error: String? = null,
+    onRecetaClick: (Receta) -> Unit = {}
 ) {
-    Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
+    Column(modifier = Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
         Text("ColSoup", fontSize = 30.sp, fontWeight = FontWeight.Bold)
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            Button(onClick = onBuscarClick) { Text(stringResource(R.string.search_ingredients)) }
-            Button(onClick = onCrearClick) { Text(stringResource(R.string.create_title)) }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            TextButton(onClick = onConfigClick) { Text(stringResource(R.string.settings_title)) }
-            TextButton(onClick = onLogoutClick) { Text(stringResource(R.string.logout)) }
-        }
         Spacer(modifier = Modifier.height(10.dp))
         error?.let { Text(it, color = Color.Red) }
+
         if (loading) {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
         } else {
+            if (recetas.isEmpty() && error == null) {
+                Text(stringResource(R.string.no_recipes), color = Color.Gray)
+            }
             LazyColumn {
                 items(recetas) { receta ->
                     val info = listOf(receta.tiempo, receta.dificultad)
