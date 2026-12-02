@@ -112,4 +112,17 @@ class RecetaViewModel(
     fun limpiar() {
         _state.value = RecetaState()
     }
+    fun cambiarPrivacidad(receta: Receta, publica: Boolean) {
+        // Se actualiza en pantalla al instante
+        _state.value = _state.value.copy(
+            misRecetas = _state.value.misRecetas.map {
+                if (it.id == receta.id) it.copy(publica = publica) else it
+            }
+        )
+        viewModelScope.launch {
+            repository.cambiarPrivacidad(receta.id, publica)
+                .onSuccess { cargar() }   // refresca el inicio: la receta aparece o desaparece
+                .onFailure { cargarMisRecetas(receta.autorId) }   // si falló, vuelve al estado real
+        }
+    }
 }

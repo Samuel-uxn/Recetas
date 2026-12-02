@@ -119,4 +119,6 @@
     <string name="translate_error">Could not translate. Check your connection.</string>
     <string name="greeting">Hello</string>
     <string name="greeting_name">Hello, %1$s</string>
+    <string name="public_label">Public</string>
+
 </resources>

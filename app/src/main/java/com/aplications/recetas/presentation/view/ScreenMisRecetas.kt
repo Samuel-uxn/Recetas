@@ -21,7 +21,8 @@ fun ScreenMisRecetas(
     recetas: List<Receta> = emptyList(),
     onRecetaClick: (Receta) -> Unit = {},
     onCrearClick: () -> Unit = {},
-    onEliminar: (Receta) -> Unit = {}
+    onEliminar: (Receta) -> Unit = {},
+    onCambiarPrivacidad: (Receta, Boolean) -> Unit = { _, _ -> },
 ) {
     var porBorrar by remember { mutableStateOf<Receta?>(null) }
 
@@ -52,9 +53,16 @@ fun ScreenMisRecetas(
                             Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            if (!receta.publica) {
-                                Text("🔒 " + stringResource(R.string.private_label), color = Color.Gray)
-                            }
+                            Text(
+                                if (receta.publica) stringResource(R.string.public_label)
+                                else "🔒 " + stringResource(R.string.private_label),
+                                color = Color.Gray
+                            )
+                            Switch(
+                                checked = receta.publica,
+                                onCheckedChange = { onCambiarPrivacidad(receta, it) },
+                                modifier = Modifier.padding(start = 8.dp)
+                            )
                             Spacer(Modifier.weight(1f))
                             TextButton(onClick = { porBorrar = receta }) {
                                 Text(stringResource(R.string.delete), color = Color.Red)

@@ -211,7 +211,8 @@ fun Navigation() {
                     recetas = state.misRecetas,
                     onRecetaClick = { navController.navigate("detalle/${it.id}") },
                     onCrearClick = { navController.navigate("crear") },
-                    onEliminar = { recetaVm.eliminar(it) }
+                    onEliminar = { recetaVm.eliminar(it) },
+                    onCambiarPrivacidad = { receta, publica -> recetaVm.cambiarPrivacidad(receta, publica) }
                 )
             }
 

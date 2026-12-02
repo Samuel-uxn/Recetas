@@ -43,4 +43,9 @@ class RecetaRepositoryImpl(
             coleccion.document(id).delete().await()
             Unit
         }
+    override suspend fun cambiarPrivacidad(id: String, publica: Boolean): Result<Unit> =
+        runCatching {
+            coleccion.document(id).update("publica", publica).await()
+            Unit
+        }
 }

@@ -12,4 +12,6 @@ interface RecetaRepository {
 
     suspend fun obtenerMisRecetas(uid: String): Result<List<Receta>>
     suspend fun eliminarReceta(id: String): Result<Unit>
+
+    suspend fun cambiarPrivacidad(id: String, publica: Boolean): Result<Unit>
 }
